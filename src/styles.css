@@ -1,0 +1,119 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Trading Simulator design system — dark terminal aesthetic.
+ * All colors are oklch semantic tokens; components must not hardcode colors.
+ */
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-gain: var(--gain);
+  --color-loss: var(--loss);
+  --color-surface: var(--surface);
+  --color-chart-1: var(--gain);
+  --color-chart-2: var(--primary);
+  --color-chart-3: var(--loss);
+  --font-sans: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+:root {
+  --radius: 0.5rem;
+  --background: oklch(0.17 0.018 250);
+  --foreground: oklch(0.95 0.005 250);
+  --surface: oklch(0.21 0.02 250);
+  --card: oklch(0.22 0.021 250);
+  --card-foreground: oklch(0.95 0.005 250);
+  --popover: oklch(0.22 0.021 250);
+  --popover-foreground: oklch(0.95 0.005 250);
+  --primary: oklch(0.79 0.14 191);
+  --primary-foreground: oklch(0.19 0.02 250);
+  --secondary: oklch(0.27 0.022 250);
+  --secondary-foreground: oklch(0.95 0.005 250);
+  --muted: oklch(0.26 0.02 250);
+  --muted-foreground: oklch(0.68 0.02 250);
+  --accent: oklch(0.83 0.15 85);
+  --accent-foreground: oklch(0.19 0.02 250);
+  --destructive: oklch(0.62 0.2 22);
+  --destructive-foreground: oklch(0.97 0.01 250);
+  --border: oklch(0.3 0.02 250);
+  --input: oklch(0.3 0.02 250);
+  --ring: oklch(0.79 0.14 191);
+  --gain: oklch(0.78 0.17 155);
+  --loss: oklch(0.66 0.2 20);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    background-image: radial-gradient(
+      circle at 20% -10%,
+      oklch(0.79 0.14 191 / 0.12),
+      transparent 55%
+    );
+  }
+}
+
+@keyframes flash-up {
+  0% {
+    background-color: oklch(0.78 0.17 155 / 0.28);
+  }
+  100% {
+    background-color: transparent;
+  }
+}
+
+@keyframes flash-down {
+  0% {
+    background-color: oklch(0.66 0.2 20 / 0.28);
+  }
+  100% {
+    background-color: transparent;
+  }
+}
+
+@utility flash-up {
+  animation: flash-up 700ms ease-out;
+}
+
+@utility flash-down {
+  animation: flash-down 700ms ease-out;
+}
+
+@utility tabular {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
